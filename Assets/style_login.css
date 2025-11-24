@@ -1,0 +1,103 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Poppins", Arial, sans-serif; }  /* Reset semua elemen & pakai font Poppins */
+
+    body { 
+      background-color: #2c3e50;     /* Warna latar belakang biru gelap */
+      height: 100vh;                 /* Tinggi penuh layar */
+      display: flex;                 /* Gunakan flexbox */
+      justify-content: center;       /* Tengah horizontal */
+      align-items: center;           /* Tengah vertikal */
+      overflow: hidden;              /* Sembunyikan elemen keluar layar */
+      position: relative;            /* Agar posisi anak bisa absolute */
+    }
+
+    .bg-shape { 
+      position: absolute;            /* Supaya bisa ditaruh bebas */
+      border-radius: 50%;            /* Jadi lingkaran */
+      filter: blur(80px);            /* Efek blur */
+      opacity: 0.25;                 /* Transparansi agar lembut */
+    }
+
+    .bg-shape.one { 
+      width: 300px; height: 300px; 
+      background-color: #007bff;     /* Biru tua */
+      top: -100px; left: -100px;     /* Letak kiri atas */
+    }
+
+    .bg-shape.two { 
+      width: 350px; height: 350px; 
+      background-color: #00a8ff;     /* Biru muda */
+      bottom: -120px; right: -100px; /* Letak kanan bawah */
+    }
+
+    .login-box { 
+      background-color: #fff;        /* Warna putih */
+      padding: 45px 50px;            /* Ruang dalam */
+      border-radius: 15px;           /* Sudut membulat */
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2); /* Bayangan halus */
+      width: 360px;                  /* Lebar form */
+      z-index: 2;                    /* Di atas background */
+      position: relative;            /* Untuk layering */
+      transition: all 0.3s ease;     /* Transisi halus */
+    }
+
+    .login-header { text-align: center; margin-bottom: 30px; }  /* Teks judul di tengah */
+
+    .login-header h2 { 
+      color: #2c3e50; font-size: 26px; font-weight: 700; margin-bottom: 5px; 
+    } /* Judul besar "Login" */
+
+    .login-header p { 
+      color: #666; font-size: 14px; 
+    } /* Subjudul kecil abu-abu */
+
+    label { 
+      display: block; margin-bottom: 6px; color: #2c3e50; font-weight: 600; font-size: 14px;
+    } /* Label sebelum input */
+
+    input[type="text"], input[type="password"] { 
+      width: 100%; padding: 10px 12px; margin-bottom: 18px; border: 1px solid #ccc;
+      border-radius: 6px; font-size: 15px; transition: 0.3s;
+    } /* Kolom input */
+
+    input[type="text"]:focus, input[type="password"]:focus { 
+      border-color: #007bff; box-shadow: 0 0 6px rgba(0,123,255,0.4); outline: none;
+    } /* Efek saat diklik */
+
+    button { 
+      width: 100%; padding: 12px; background: linear-gradient(to right,#007bff,#2c3e50);
+      color: #fff; border: none; border-radius: 6px; font-size: 16px; font-weight: 600;
+      cursor: pointer; transition: transform 0.15s ease, box-shadow 0.3s ease;
+    } /* Tombol login */
+
+    button:hover { 
+      transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,123,255,0.4);
+    } /* Efek hover tombol */
+
+    .footer-text { 
+      text-align: center; margin-top: 15px; font-size: 14px; color: #2c3e50;
+    } /* Teks bawah form */
+
+    .footer-text a { 
+      color: #007bff; text-decoration: none; font-weight: 600;
+    } /* Warna link biru */
+
+    .footer-text a:hover { text-decoration: underline; } /* Efek garis bawah saat hover */
+
+    /* ===============================
+       RESPONSIF (TAMPILAN SESUAI LAYAR)
+       =============================== */
+
+    @media (max-width: 1024px) { 
+      .login-box { width: 400px; padding: 50px 60px; } 
+      .login-header h2 { font-size: 28px; }
+    } /* Untuk laptop kecil/tablet */
+
+    @media (max-width: 768px) { 
+      body { padding: 20px; }
+      .login-box { width: 90%; padding: 40px 30px; }
+    } /* Untuk tablet dan HP besar */
+
+    @media (max-width: 480px) { 
+      .login-box { width: 100%; padding: 35px 25px; }
+      button { font-size: 15px; }
+    } /* Untuk HP kecil */
