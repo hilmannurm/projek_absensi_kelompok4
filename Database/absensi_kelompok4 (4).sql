@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.2
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1
--- Generation Time: Nov 15, 2025 at 08:07 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Host: localhost:3306
+-- Generation Time: Nov 24, 2025 at 05:51 AM
+-- Server version: 8.4.3
+-- PHP Version: 8.3.26
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -28,11 +28,11 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `tb_absensi` (
-  `id_absensi` int(11) NOT NULL,
-  `id_user` int(11) NOT NULL,
+  `id_absensi` int NOT NULL,
+  `id_user` int NOT NULL,
   `tanggal` date NOT NULL,
-  `status` enum('hadir','izin','sakit','alpa') NOT NULL,
-  `keterangan` varchar(50) DEFAULT NULL
+  `status` enum('hadir','izin','sakit','alpa') COLLATE utf8mb4_general_ci NOT NULL,
+  `keterangan` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -49,7 +49,9 @@ INSERT INTO `tb_absensi` (`id_absensi`, `id_user`, `tanggal`, `status`, `keteran
 (7, 8, '2025-10-06', 'sakit', 'demam'),
 (8, 9, '2025-10-06', 'hadir', NULL),
 (9, 10, '2025-10-06', 'hadir', NULL),
-(10, 11, '2025-10-06', 'hadir', NULL);
+(10, 11, '2025-10-06', 'hadir', NULL),
+(13, 78, '2025-11-24', 'hadir', ''),
+(14, 79, '2025-11-24', 'izin', 'pe');
 
 -- --------------------------------------------------------
 
@@ -58,10 +60,10 @@ INSERT INTO `tb_absensi` (`id_absensi`, `id_user`, `tanggal`, `status`, `keteran
 --
 
 CREATE TABLE `tb_siswa` (
-  `id_siswa` int(11) NOT NULL,
-  `nama_siswa` varchar(60) NOT NULL,
-  `jk` enum('laki-laki','perempuan') NOT NULL,
-  `kelas` varchar(30) NOT NULL
+  `id_siswa` int NOT NULL,
+  `nama_siswa` varchar(60) COLLATE utf8mb4_general_ci NOT NULL,
+  `jk` enum('laki-laki','perempuan') COLLATE utf8mb4_general_ci NOT NULL,
+  `kelas` varchar(30) COLLATE utf8mb4_general_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -78,7 +80,11 @@ INSERT INTO `tb_siswa` (`id_siswa`, `nama_siswa`, `jk`, `kelas`) VALUES
 (7, 'Flower Azzahra', 'perempuan', 'XI RPL 2'),
 (8, 'Fitri Febriani', 'perempuan', 'XI RPL 2'),
 (9, 'Rida Velarani', 'perempuan', 'XI RPL 2'),
-(10, 'Zahra Alia', 'perempuan', 'XI RPL 2');
+(10, 'Zahra Alia', 'perempuan', 'XI RPL 2'),
+(11, 'ewjjfbj', 'laki-laki', 'XI RPL 2'),
+(12, 'haygdy', 'perempuan', 'XI RPL 2'),
+(13, 'laragon', 'laki-laki', 'XI RPL 2'),
+(14, 'hahah', 'laki-laki', 'XI RPL 2');
 
 -- --------------------------------------------------------
 
@@ -87,11 +93,11 @@ INSERT INTO `tb_siswa` (`id_siswa`, `nama_siswa`, `jk`, `kelas`) VALUES
 --
 
 CREATE TABLE `tb_user` (
-  `id_user` int(11) NOT NULL,
-  `username` varchar(50) NOT NULL,
-  `password` varchar(100) NOT NULL,
-  `role` enum('admin','user') NOT NULL,
-  `id_siswa` int(11) DEFAULT NULL
+  `id_user` int NOT NULL,
+  `username` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
+  `password` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `role` enum('admin','user') COLLATE utf8mb4_general_ci NOT NULL,
+  `id_siswa` int DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -99,8 +105,8 @@ CREATE TABLE `tb_user` (
 --
 
 INSERT INTO `tb_user` (`id_user`, `username`, `password`, `role`, `id_siswa`) VALUES
-(1, 'Hilman', 'hilman123', 'admin', NULL),
-(2, 'Razaqa', 'razaqa754', 'user', 1),
+(1, 'Hilman', '$2y$10$wHXw4jbNS6hK2jd.4f97ze.GoLR3fkBemSNL/OljnlSo/V3uWLuy6', 'admin', NULL),
+(2, 'Razaqa', '$2y$10$iC.PhEMZAxHa8EQqBoGFfukBZPC3aOXV05XvvZJH7Yxw9iJVQB6MC', 'user', 1),
 (3, 'Malvien', 'malvin346', 'user', 2),
 (4, 'Arifkhy', 'arifkhy652', 'user', 3),
 (5, 'Rezka', 'rezka215', 'user', 4),
@@ -111,9 +117,13 @@ INSERT INTO `tb_user` (`id_user`, `username`, `password`, `role`, `id_siswa`) VA
 (10, 'Rida', 'rida425', 'user', 9),
 (11, 'Zahra', 'zahra346', 'user', 10),
 (71, 'hai', '$2y$10$hgxwBSgPfGZIt6PVLTSNyu0f19uI5..Zj', 'user', NULL),
-(72, 'test', '$2y$10$J2z6EsA6SWCEsh9FI77hWOX70.ggzUVBa', 'user', NULL),
 (73, 'bagus', '$2y$10$wpgzIlD0CjOLn8iUbB.GPeFERfRpYKXFS', 'user', NULL),
-(74, 'kalya', '$2y$10$.wDe4zAG9cBmRhG3Bx2isugGc/z0RjEjV', 'user', NULL);
+(74, 'kalya', '$2y$10$.wDe4zAG9cBmRhG3Bx2isugGc/z0RjEjV', 'user', NULL),
+(75, 'dia', '$2y$10$IMaJWed/4mo7.BNWoPAyJuDtkNfUffWFgeXi8lOFVEohDPX4vdjMW', 'user', NULL),
+(76, 'ewjjfbj', '123', 'user', 11),
+(77, 'haygdy', '123', 'user', 12),
+(78, 'laragon', '123', 'user', 13),
+(79, 'hahah', '123', 'user', 14);
 
 --
 -- Indexes for dumped tables
@@ -147,19 +157,19 @@ ALTER TABLE `tb_user`
 -- AUTO_INCREMENT for table `tb_absensi`
 --
 ALTER TABLE `tb_absensi`
-  MODIFY `id_absensi` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id_absensi` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `tb_siswa`
 --
 ALTER TABLE `tb_siswa`
-  MODIFY `id_siswa` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id_siswa` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `tb_user`
 --
 ALTER TABLE `tb_user`
-  MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=75;
+  MODIFY `id_user` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=80;
 
 --
 -- Constraints for dumped tables
